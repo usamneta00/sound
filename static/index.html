@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسجل الصوت الذكي | AI Voice Recorder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 14C13.6569 14 15 12.6569 15 11V5C15 3.34315 13.6569 2 12 2C10.3431 2 9 3.34315 9 5V11C9 12.6569 10.3431 14 12 14Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M19 11C19 14.866 15.866 18 12 18M12 18C8.13401 18 5 14.866 5 11M12 18V22M8 22H16"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>مسجل الصوت الذكي</h1>
+            </div>
+            <p class="subtitle">سجّل صوت الاجتماعات والمحادثات وحوّلها إلى نص فوراً بدقة عالية</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Recording Section -->
+            <section class="recording-section">
+                <div class="recorder-card">
+                    <div class="visualizer-container">
+                        <canvas id="visualizer"></canvas>
+                        <div class="recording-indicator" id="recordingIndicator">
+                            <span class="pulse"></span>
+                            <span class="recording-text">جارٍ التسجيل...</span>
+                        </div>
+                    </div>
+
+                    <div class="timer" id="timer">00:00</div>
+
+                    <div class="controls">
+                        <button class="record-btn" id="recordBtn">
+                            <span class="btn-icon record-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="8" />
+                                </svg>
+                            </span>
+                            <span class="btn-text">بدء التسجيل</span>
+                        </button>
+
+                        <button class="stop-btn" id="stopBtn" disabled>
+                            <span class="btn-icon stop-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                                </svg>
+                            </span>
+                            <span class="btn-text">إيقاف</span>
+                        </button>
+                    </div>
+
+                    <div class="source-selector">
+                        <label title="قم بتفعيل خيار 'Share system audio' عند اختيار الشاشة">
+                            <input type="radio" name="audioSource" value="system" checked>
+                            <span class="radio-custom"></span>
+                            صوت النظام (Zoom/Meet)
+                            <span class="hint-dot">?</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="audioSource" value="mic">
+                            <span class="radio-custom"></span>
+                            الميكروفون
+                        </label>
+                    </div>
+                    <p class="source-hint">تنبيه: عند اختيار صوت النظام، تأكد من تفعيل "Share system audio" في النافذة
+                        المنبثقة.</p>
+                </div>
+            </section>
+
+            <!-- Processing Indicator -->
+            <section class="processing-section" id="processingSection">
+                <div class="processing-card">
+                    <div class="spinner"></div>
+                    <p>جارٍ معالجة الصوت وتحليله بالذكاء الاصطناعي...</p>
+                    <div class="processing-steps">
+                        <div class="step" id="step1">
+                            <span class="step-icon">🎤</span>
+                            <span>جارٍ تحويل الصوت إلى نص...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <!-- Transcription -->
+                <div class="result-card transcription-card" id="transcriptionCard">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M2 12h20" />
+                            </svg>
+                        </div>
+                        <h2>النص المسجل (مترجم للعربية)</h2>
+                    </div>
+                    <div class="card-content" id="transcriptionContent"></div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection">
+                <div class="error-card">
+                    <div class="error-icon">⚠️</div>
+                    <p id="errorMessage">حدث خطأ أثناء المعالجة</p>
+                    <button class="retry-btn" id="retryBtn">إعادة المحاولة</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>مدعوم بـ <span class="highlight">OpenAI GPT-4o-mini</span> و <span class="highlight">Whisper</span></p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
